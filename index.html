@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hukum Newton I</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      line-height: 1.6;
+    }
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1e88e5;
+    }
+    .rumus {
+      background: #e3f2fd;
+      padding: 15px;
+      border-left: 5px solid #1e88e5;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      display: block;
+      margin: 20px auto;
+      background: #fafafa;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1e88e5;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Hukum Newton I</h1>
+  <p>Materi Fisika Dasar</p>
+</header>
+
+<section>
+  <h2>Pengantar / Apersepsi</h2>
+  <p>
+    Tahukah kamu? Saat kamu berada di dalam bus yang tiba-tiba direm mendadak, 
+    tubuhmu akan terdorong ke depan. Fenomena ini bukan karena ada gaya yang mendorongmu ke depan, 
+    melainkan karena sifat benda yang cenderung mempertahankan keadaannya. 
+    Peristiwa ini berkaitan erat dengan <b>Hukum Newton I</b>.
+  </p>
+</section>
+
+<section>
+  <h2>Pengertian Hukum Newton I</h2>
+  <p>
+    Hukum Newton I, yang juga dikenal sebagai <b>hukum kelembaman (inersia)</b>, menyatakan bahwa:
+  </p>
+  <blockquote>
+    <i>"Suatu benda akan tetap diam atau bergerak lurus beraturan jika resultan gaya yang bekerja padanya sama dengan nol."</i>
+  </blockquote>
+</section>
+
+<section>
+  <h2>Rumus Hukum Newton I</h2>
+  <div class="rumus">
+    ΣF = 0
+  </div>
+  <p>
+    Keterangan:
+    <br>ΣF = resultan gaya (N)
+    <br>Jika ΣF = 0, maka:
+    <br>• benda diam akan tetap diam
+    <br>• benda bergerak akan terus bergerak dengan kecepatan tetap
+  </p>
+</section>
+
+<section>
+  <h2>Contoh Soal</h2>
+  <p>
+    Sebuah buku terletak di atas meja dan tidak bergerak. Jelaskan keadaan gaya yang bekerja pada buku tersebut!
+  </p>
+  <p><b>Penyelesaian:</b></p>
+  <p>
+    Buku mengalami gaya berat ke bawah dan gaya normal ke atas dengan besar yang sama. 
+    Karena kedua gaya tersebut saling menyeimbangkan, maka ΣF = 0. 
+    Sesuai Hukum Newton I, buku tetap dalam keadaan diam.
+  </p>
+</section>
+
+<section>
+  <h2>Animasi Hukum Newton I</h2>
+  <p>
+    Animasi berikut menunjukkan sebuah balok yang bergerak lurus beraturan karena tidak ada resultan gaya yang bekerja padanya.
+  </p>
+  <canvas id="animasi" width="500" height="150"></canvas>
+</section>
+
+<footer>
+  <p>© 2025 | Website Fisika - Hukum Newton I</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById("animasi");
+  const ctx = canvas.getContext("2d");
+
+  let x = 20;
+  let v = 2; // kecepatan konstan
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // lantai
+    ctx.fillStyle = "#999";
+    ctx.fillRect(0, 100, canvas.width, 5);
+
+    // balok
+    ctx.fillStyle = "#1e88e5";
+    ctx.fillRect(x, 70, 50, 30);
+
+    x += v;
+    if (x > canvas.width) {
+      x = -50;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+</script>
+
+</body>
+</html>
